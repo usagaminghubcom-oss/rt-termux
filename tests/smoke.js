@@ -11,7 +11,7 @@ function El(tag) {
   this.selectionStart = 0; this.selectionEnd = 0; this.offsetWidth = 0;
 }
 Object.defineProperty(El.prototype, 'textContent', {
-  get() { return this._text + this.children.map(c => c.textContent).join(''); },
+  get() { return this._text + this._html + this.children.map(c => c.textContent).join(''); },
   set(v) { this._text = String(v); this.children = []; this._html = ''; }
 });
 Object.defineProperty(El.prototype, 'innerHTML', {
@@ -43,7 +43,7 @@ El.prototype._bindClassList = function () { this.classList._owner = this; };
 function makeEl(id) { const e = new El('div'); e.id = id; e._bindClassList(); return e; }
 const ids = {};
 ['screen','cmd','form','prompt','runBtn','tabShell','tabPython','blockCursor','cursorMirror','keys',
- 'findBar','findInput','findNext','findClose','menuBtn','moreBtn','searchBtn','drawer','scrim','moreMenu',
+ 'findBar','findInput','findNext','findClose','menuBtn','moreBtn','searchBtn','plusBtn','drawer','scrim','moreMenu',
  'drawerHelp','drawerClear','drawerReset','moreHelp','moreClear','moreReset'].forEach(id => { ids[id] = makeEl(id); });
 ids.cmd.selectionStart = 0; ids.cmd.selectionEnd = 0;
 Object.defineProperty(ids.cmd, 'value', {
@@ -52,7 +52,7 @@ Object.defineProperty(ids.cmd, 'value', {
 });
 const langBtns = ['mr','hi','en'].map(l => { const b = makeEl(''); b.attrs['data-lang'] = l; b._bindClassList(); return b; });
 const modeBtns = ['shell','python'].map(m => { const b = makeEl(''); b.attrs['data-mode'] = m; b._bindClassList(); return b; });
-const keyBtns = ['esc','pipe','dash','home','up','end','pgup','ctrl','alt','bslash','slash','left','down','right','pgdn'].map(k => {
+const keyBtns = ['ctrl','left','down','right','tilde','pipe','caret','trash'].map(k => {
   const b = makeEl(''); b.attrs['data-k'] = k; b._bindClassList(); return b;
 });
 ids.keys.querySelectorAll = sel => sel === '.key' ? keyBtns : [];
@@ -98,10 +98,11 @@ check(screenText().includes('हे ॲप फक्त शिकण्यास
 check(screenText().includes('रोहन ठाकरे कडून माहिती'), 'warning has Rohan Thakare line');
 check(!screenText().includes('छोटी-मोठी'), 'old warning words gone');
 
-// termux-style welcome
-check(screenText().includes('Welcome to Nova Hacking'), 'welcome line');
-check(screenText().includes("Type 'help' for help."), 'help line');
-check(screenText().includes('मराठी चालेल') && screenText().includes('हिंदी चलेगी') && screenText().includes('English will work'), 'hero lines');
+// mockup-style welcome
+check(screenText().includes('Welcome to') && screenText().includes('Nova Hacking'), 'welcome line');
+check(screenText().includes('Termux Environment v0.118.0'), 'termux env line');
+check(screenText().includes("Type 'help' for available commands"), 'help line');
+check(screenText().includes('pkg install python'), 'demo prompt line');
 check(ids.prompt.textContent === 'nova@linux:~$', 'prompt like nova@linux:~$');
 
 // shell commands
@@ -119,17 +120,20 @@ check(/→ date/.test(screenText()), 'shell: date translated');
 const key = k => keyBtns.find(b => b.attrs['data-k'] === k);
 key('pipe').listeners.click[0]();
 check(ids.cmd.value === '|', 'key: | inserted');
-key('slash').listeners.click[0]();
-check(ids.cmd.value === '|/', 'key: / inserted');
-key('esc').listeners.click[0]();
-check(ids.cmd.value === '', 'key: esc clears input');
-key('up').listeners.click[0]();
-check(ids.cmd.value === 'date', 'key: up recalls history');
+key('tilde').listeners.click[0]();
+check(ids.cmd.value === '|~', 'key: ~ inserted');
+key('caret').listeners.click[0]();
+check(ids.cmd.value === '|~^', 'key: ^ inserted');
+key('trash').listeners.click[0]();
+check(ids.cmd.value === '', 'key: trash clears input');
 key('down').listeners.click[0]();
-check(ids.cmd.value === '', 'key: down clears after history');
+check(ids.cmd.value === 'date', 'key: down recalls last command');
+key('trash').listeners.click[0]();
 key('ctrl').listeners.click[0]();
 check(ids.keys.querySelectorAll('.key').find(b => b.attrs['data-k'] === 'ctrl').className.includes('active'), 'key: ctrl arms');
 key('ctrl').listeners.click[0]();
+ids.plusBtn.listeners.click[0]();
+check(screenText().includes('Welcome to') && screenText().includes('Nova Hacking'), 'plus: new session welcome');
 
 // Python mode
 submit('python');
@@ -151,7 +155,7 @@ langBtns[2].listeners.click[0]();
 check(ids.runBtn.textContent === 'Run', 'lang switch to en');
 check(screenText().includes('This app is for learning only'), 'en warning text after switch');
 submit('help');
-check(screenText().includes('RT Terminal — available commands'), 'en help text');
+check(screenText().includes('Nova Hacking — available commands'), 'en help text');
 submit('ls');
 check(screenText().includes('Listed'), 'en explanation');
 
@@ -172,8 +176,9 @@ check(!ids.findBar.className.includes('open'), 'find closes');
 const idx = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const appSrc = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
 check(!/pally/i.test(idx) && !/pally/i.test(appSrc), 'no Pally name in app');
-check(idx.includes('assets/logo-white.png') && idx.includes('favicon.png'), 'logo + favicon referenced');
+check(idx.includes('favicon.png') && idx.includes('assets/logo-white.png'), 'favicon + drawer logo referenced');
 check(idx.includes('Made by Rohan Thakare'), 'footer Made by Rohan Thakare');
 check(idx.includes('Nova Hacking'), 'app name Nova Hacking');
+check(idx.includes('data-k="tilde"') && idx.includes('data-k="trash"'), 'mockup key row');
 
 console.log('SMOKE PASSED');
