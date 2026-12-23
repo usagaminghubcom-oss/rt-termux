@@ -191,6 +191,7 @@
   var moreHelp = byId('moreHelp');
   var moreClear = byId('moreClear');
   var moreReset = byId('moreReset');
+  var plusBtn = byId('plusBtn');
 
   function ui() { return UI[state.lang]; }
 
@@ -266,20 +267,27 @@
     screenEl.appendChild(w);
   }
 
-  function renderWelcome() {
-    screenEl.innerHTML = '';
-    renderWarningIfNeeded();
-    appendLine('welcome-line', 'Welcome to Nova Hacking');
-    appendLine('welcome-line', "Type 'help' for help.");
-    var hr = document.createElement('hr');
-    hr.className = 'hr';
-    screenEl.appendChild(hr);
-    appendLine('hero', 'मराठी चालेल');
-    appendLine('hero', 'हिंदी चलेगी');
-    appendLine('hero', 'English will work');
+  function renderHome() {
+    var l1 = document.createElement('div');
+    l1.className = 'entry welcome-line';
+    l1.innerHTML = '<span class="wl-dim">Welcome to </span><span class="wl-brand">Nova Hacking</span>';
+    screenEl.appendChild(l1);
+    appendLine('welcome-line', 'Termux Environment v0.118.0');
+    appendLine('welcome-line', "Type 'help' for available commands");
+    appendLine('dashline', '------------------------------');
+    var d = document.createElement('div');
+    d.className = 'entry demo-line';
+    d.innerHTML = '<span class="demo-prompt">nova@linux:~$</span> <span class="demo-cmd">pkg install python</span><span class="demo-cursor">█</span>';
+    screenEl.appendChild(d);
     var h = appendLine('hint', '');
     if (state.mode === 'python') h.innerHTML = ui().pyWelcome;
     else h.innerHTML = ui().hint;
+  }
+
+  function renderWelcome() {
+    screenEl.innerHTML = '';
+    renderWarningIfNeeded();
+    renderHome();
     updateCursor();
   }
 
@@ -395,7 +403,13 @@
 
   function histNext() {
     var list = histList();
-    if (histPos < 0) return;
+    if (histPos < 0) {
+      if (!list.length) return;
+      histPos = list.length - 1;
+      cmdEl.value = list[histPos] || '';
+      setCaret(cmdEl.value.length);
+      return;
+    }
     if (histPos < list.length - 1) {
       histPos++;
       cmdEl.value = list[histPos] || '';
@@ -417,6 +431,14 @@
         updatePrompt();
         break;
       case 'pipe': insertText('|'); break;
+      case 'tilde': insertText('~'); break;
+      case 'caret': insertText('^'); break;
+      case 'trash':
+        cmdEl.value = '';
+        pyBuffer = null;
+        histPos = -1;
+        updatePrompt();
+        break;
       case 'dash': insertText('-'); break;
       case 'bslash': insertText('\\'); break;
       case 'slash': insertText('/'); break;
@@ -452,16 +474,7 @@
     if (r.kind === 'reset') {
       screenEl.innerHTML = '';
       renderWarningIfNeeded();
-      appendLine('welcome-line', 'Welcome to Nova Hacking');
-      appendLine('welcome-line', "Type 'help' for help.");
-      var hr = document.createElement('hr');
-      hr.className = 'hr';
-      screenEl.appendChild(hr);
-      appendLine('hero', 'मराठी चालेल');
-      appendLine('hero', 'हिंदी चलेगी');
-      appendLine('hero', 'English will work');
-      var hh = appendLine('hint', '');
-      hh.innerHTML = state.mode === 'python' ? ui().pyWelcome : ui().hint;
+      renderHome();
       if (r.cmd) appendLine('trans', '→ ' + r.cmd);
       if (r.explain) appendLine('explain', r.explain);
     } else if (r.kind === 'unknown') {
@@ -704,6 +717,7 @@
 
   if (menuBtn) menuBtn.addEventListener('click', function () { openMore(false); openDrawer(!hasClass(drawer, 'open')); });
   if (scrim) scrim.addEventListener('click', function () { openDrawer(false); });
+  if (plusBtn) plusBtn.addEventListener('click', function () { openDrawer(false); openMore(false); clearScreen(); });
   if (moreBtn) moreBtn.addEventListener('click', function () { openDrawer(false); openMore(!hasClass(moreMenu, 'open')); });
   if (drawerHelp) drawerHelp.addEventListener('click', function () { openDrawer(false); doHelp(); });
   if (drawerClear) drawerClear.addEventListener('click', function () { openDrawer(false); doClear(); });
