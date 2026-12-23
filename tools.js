@@ -56,7 +56,7 @@
     0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
     0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
   ];
-  function rotr(x, n) { return ((x >>> n) | (x << (32 - n)) >>> 0; }
+  function rotr(x, n) { return ((x >>> n) | (x << (32 - n))) >>> 0; }
   function sha256Bytes(bytes) {
     var data = bytes.slice();
     var bitLen = bytes.length * 8;
@@ -76,263 +76,138 @@
         var s1 = (rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10)) >>> 0;
         w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
       }
-      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H^—KHÍ×C°¢f÷"†’Ò²’ÂcC²’²²’°¢f"3Ò‡&÷G"†RÂb’â&÷G"†RÂ’â&÷G"†RÂ#R’’ããâ°¢f"6‚Ò‚†Rbb’â‚‡æR’br’’ããâ°¢f"CÒ†‚²3²6‚²³#Se¶•Ò²u¶•Ò’ããâ°¢f"3Ò‡&÷G"†Â"’â&÷G"†Â2’â&÷G"†Â#"’’ããâ°¢f"Ö¢Ò‚†b"’â†b2’â†"b2’’ããâ°¢f"C"Ò…3²Ö¢’ããâ°¢‚Òs²rÒc²bÒS²RÒ†B²C’ããâ²BÒ3²2Ò#²"Ò²Ò‡C²C"’ããâ°¢Ð¢…³ÒÒ„…³Ò²’ããâ²…³ÒÒ„…³Ò²"’ããâ²…³%ÒÒ„…³%Ò²2’ããâ²…³5ÒÒ„…³5Ò²B’ããâ°¢…³EÒÒ„…³EÒ²R’ããâ²…³UÒÒ„…³UÒ²b’ããâ²…³eÒÒ„…³eÒ²r’ããâ²…³uÒÒ„…³uÒ²‚’ããâ°¢Ð¢&WGW&â‚æÖ†gVæ7F–öâ‡‚’²&WGW&â‚sr²‚çFõ7G&–ærƒb’’ç6Æ–6R‚Ó‚“²Ò’æ¦ö–â‚rr“°¢Ð¢gVæ7F–öâ6†#Sb‡FW‡B’²&WGW&â6†#Sd'—FW2‡WFc„'—FW2…7G&–ær‡FW‡B’’“²Ð¢gVæ7F–öâ6†#SeFW‡B‡FW‡B’²&WGW&â6†#Sb‡FW‡B“²Ð ¢gVæ7F–öâWFc„'—FW2‡7G"’°¢f"÷WBÒµÓ°¢f÷"‡f"’Ò²’Â7G"æÆVæwFƒ²’²²’°¢f"2Ò7G"æ6†$6öFTB†’“°¢–b†2Â#‚’÷WBçW6‚†2“°¢VÇ6R–b†2Â#C‚’÷WBçW6‚ƒ“"Â†2ãâb’Â#‚Â†2bc2’“°¢VÇ6R÷WBçW6‚ƒ##BÂ†2ãâ"’Â#‚Â‚†2ãâb’bc2’Â#‚Â†2bc2’“°¢Ð¢&WGW&â÷WC°¢Ð ¢gVæ7F–öâ#cFVæ6öFR‡7G"’°¢f"'—FW2ÒWFc„'—FW2…7G&–ær‡7G"’“°¢f"&–âÒrs°¢f÷"‡f"’Ò²’Â'—FW2æÆVæwFƒ²’²²’&–â³Ò7G&–æræg&öÔ6†$6öFR†'—FW5¶•Ò“°¢G'’°¢–b‡G—Vöb'FöÓÓÒvgVæ7F–öâr’&WGW&â'Fö†&–â“°¢–b‡G—Vöb'VffW"ÓÒwVæFVf–æVBr’&WGW&â'VffW"æg&öÒ†&–âÂv&–æ'’r’çFõ7G&–ær‚v&6ScBr“°¢Ò6F6‚†R’·Ð¢&WGW&ârs°¢Ð¢gVæ7F–öâ#cFFV6öFR‡7G"’°¢G'’°¢f"&–âÒ‡G—VöbFö"ÓÓÒvgVæ7F–öâr’òFö"…7G&–ær‡7G"’’¢'VffW"æg&öÒ…7G&–ær‡7G"’Âv&6ScBr’çFõ7G&–ær‚v&–æ'’r“°¢f"'—FW2ÒµÓ°¢f÷"‡f"’Ò²’Â&–âæÆVæwFƒ²’²²’'—FW2çW6‚†&–âæ6†$6öFTB†’’“°¢f"÷WBÒrs°¢f÷"†’Ò²’Â'—FW2æÆVæwFƒ²’²²’°¢f""Ò'—FW5¶•Ó°¢–b†"Â#‚’÷WB³Ò7G&–æræg&öÔ6†$6öFR†"“°¢VÇ6R–b†"Â##B’²÷WB³Ò7G&–æræg&öÔ6†$6öFR‚‚†"b3’ÃÂb’Â†'—FW5²²¶•Òbc2’“²Ð¢VÇ6R²÷WB³Ò7G&–æræg&öÔ6†$6öFR‚‚†"bR’ÃÂ"’Â‚†'—FW5²²¶•Òbc2’ÃÂb’Â†'—FW5²²¶•Òbc2’“²Ð¢Ð¢&WGW&â÷WC°¢Ò6F6‚†R’²&WGW&ârs²Ð¢Ð ¢gVæ7F–öâ—5&–ÖR†â’°¢âÒÖF‚æfÆö÷"†â“°¢–b†âÂ"’&WGW&âfÇ6S°¢f÷"‡f"’Ò#²’¢’ÃÒã²’²²’–b†âR’ÓÓÒ’&WGW&âfÇ6S°¢&WGW&âG'VS°¢Ð ¢gVæ7F–öâÖF„W‡"‡FW‡B’°¢f"BÒFôVäF–v—G2‡FW‡B’ç&WÆ6R‚õ¼9w……ÒörÂr¢r’ç&WÆ6R‚ü;rörÂròr“°¢f"ÒÒBæÖF6‚‚õ²ÒµÓõÆB²…ÂåÆB²“ò…Ç2¥²Ò²¢òUÕÇ2¥²ÒµÓõÆB²…ÂåÆB²“ò’²ò“°¢–b‚Ò’&WGW&âçVÆÃ°¢f"W‡"ÒÕ³Òç&WÆ6R‚õÇ2²örÂrr“°¢–b‚õå²Ò²¢òR‚’åÆEÒ²BòçFW7B†W‡"’’&WGW&âçVÆÃ°¢G'’°¢f"bÒgVæ7F–öâ‚r'W6R7G&–7B#·&WGW&â‚r²W‡"²r’r’‚“°¢–b‡G—VöbbÓÓÒvçVÖ&W"rbb—4f–æ—FR‡b’’&WGW&â²W‡#¢W‡"ÂfÃ¢bÓ°¢Ò6F6‚†R’·Ð¢&WGW&âçVÆÃ°¢Ð ¢òòÒÒÒÒÒÒÒÒÒÒg&VRFööÇ2ÒÒÒÒÒÒÒÒÒÐ¢gVæ7F–öâ'Vâ†æÖRÂFW‡BÂÆærÂfVGW&R’°¢f"ç2ÒçV×2‡FW‡B“°¢f"&rÒ&uFW‡B‡FW‡BÂfVGW&R“°¢gVæ7F–öâ"†÷WBÂW‡Æ–â’²&WGW&â²÷WC¢÷WBÂW‡Æ–ã¢W‡Æ–âÂFööÃ¢æÖRÓ²Ð ¢7v—F6‚†æÖR’°¢66RwF–ÖRs¢°¢f"BÒæWrFFR‚“°¢f"†‚Ò‚sr²BævWD†÷W'2‚’’ç6Æ–6R‚Ó"’ÂÖÒÒ‚sr²BævWDÖ–çWFW2‚’’ç6Æ–6R‚Ó"“°¢&WGW&â"††‚²s¢r²ÖÒÂÂ†ÆærÂ~
-Hn
-JN
-XÞ
-JN
-Kâr²†‚²s¢r²ÖÒ²r
-K^
-Kî
-IÎ
-K.
-Xr
-Hn
-Kž
-X~
-JBrÂ~
-H^
-JÞ
-Xr²†‚²s¢r²ÖÒ²r
-JÎ
-IÎ
-Xr
-Kž
-XŽ
-H"rÂuF†RF–ÖR—2r²†‚²s¢r²ÖÒ’“°¢Ð¢66RvF’s¢°¢f"F—2Ò°¢×#¢²~
-K
-K^
-Kþ
-K^
-Kî
-KrÂ~
-KŽ
-X¾
-Jî
-K^
-Kî
-KrÂ~
-Jî
-H.
-I~
-K>
-K^
-Kî
-KrÂ~
-JÎ
-X
-J~
-K^
-Kî
-KrÂ~
-I~
-X
-K
-X
-K^
-Kî
-KrÂ~
-Kn
-X
-I^
-XÞ
-K
-K^
-Kî
-KrÂ~
-Kn
-JŽ
-Kþ
-K^
-Kî
-KuÒÀ¢†“¢²~
-K
-K^
-Kþ
-K^
-Kî
-KrÂ~
-KŽ
-X¾
-Jî
-K^
-Kî
-KrÂ~
-Jî
-H.
-I~
-K.
-K^
-Kî
-KrÂ~
-JÎ
-X
-J~
-K^
-Kî
-KrÂ~
-I~
-X
-K
-X
-K^
-Kî
-KrÂ~
-Kn
-X
-I^
-XÞ
-K
-K^
-Kî
-KrÂ~
-Kn
-JŽ
-Kþ
-K^
-Kî
-KuÒÀ¢Vã¢²u7VæF’rÂtÖöæF’rÂuGVW6F’rÂuvVFæW6F’rÂuF‡W'6F’rÂtg&–F’rÂu6GW&F’uÐ¢Ó°¢f"rÒF—5¶ÆærÓÓÒv†’ròv†’r¢†ÆærÓÓÒvVâròvVâr¢v×"r•Õ¶æWrFFR‚’ævWDF’‚•Ó°¢&WGW&â"‡rÂÂ†ÆærÂ~
-Hn
-IÂr²r²r
-Hn
-Kž
-XrrÂ~
-Hn
-IÂr²r²r
-Kž
-X‚rÂuFöF’—2r²r’“°¢Ð¢66Rv6Æ2s¢°¢f"ÒÒÖF„W‡"‡FW‡B“°¢–b‚Ò’&WGW&â"„Â†ÆærÂs"³"
-I^
-Kþ
-H.
-K^
-Kâ"£2
-H^
-KŽ
-H"
-I~
-J>
-Kþ
-JB
-K.
-Kþ
-Kž
-XrÂs"³"
-Jþ
-Kâ"£2
-I
-KŽ
-Kâ
-KŽ
-K^
-Kî
-K"
-K.
-Kþ
-In
-X²rÂuw&—FR7VÒÆ–¶R"³"÷""£2r’ÂÂ†ÆærÂ~
-I~
-J>
-Kþ
-JB
-KŽ
-Jî
-IÎ
-K.
-H"(	B
-Hž
-Jn
-Kî
-Kž
-K
-J2
-K.
-Kþ
-Kž
-X.
-J‚
-JÎ
-I‚rÂ~
-I~
-J>
-Kþ
-JB
-KŽ
-Jî
-IÞ
-Kâ(	B
-Hž
-Jn
-Kî
-Kž
-K
-J2
-K.
-Kþ
-In
-I^
-K
-Jn
-X~
-In
-X²rÂtv÷B—B(	BG'’7VÒÆ–¶R"³"r’“°¢&WGW&â"†ÒæW‡"²rÒr²f×B†ÒçfÂ’ÂÂ†ÆærÂ~
-I^
-X^
-K.
-XÞ
-I^
-XÞ
-Jþ
-X
-K.
-X~
-Iþ
-K¢r²ÒæW‡"²rÒr²f×B†ÒçfÂ’Â~
-I^
-XŽ
-K.
-I^
-X
-K.
-X~
-Iþ
-K¢r²ÒæW‡"²rÒr²f×B†ÒçfÂ’Ât6Æ7VÆF÷#¢r²ÒæW‡"²rÒr²f×B†ÒçfÂ’’“°¢Ð¢66Rw7VÒs¢°¢–b†ç2æÆVæwF‚Â"’²f"ÖRÒÖF„W‡"‡FW‡B“²–b†ÖR’&WGW&â"†ÖRæW‡"²rÒr²f×B†ÖRçfÂ’ÂÂ†ÆærÂ~
-JÎ
-X~
-K
-X
-IÂÒr²f×B†ÖRçfÂ’Â~
-IÎ
-X¾
-J
-KÂÒr²f×B†ÖRçfÂ’Âu7VÒÒr²f×B†ÖRçfÂ’’“²Ð¢f"2Òç2ç&VGV6R†gVæ7F–öâ†Â"’²&WGW&â²#²ÒÂ“°¢&WGW&â"†ç2æ¦ö–â‚r²r’²rÒr²f×B‡2’ÂÂ†ÆærÂ~
-JÎ
-X~
-K
-X
-IÂr²f×B‡2’²r
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (i = 0; i < 64; i++) {
+        var S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+        var ch = ((e & f) ^ ((~e) & g)) >>> 0;
+        var t1 = (h + S1 + ch + K256[i] + w[i]) >>> 0;
+        var S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+        var maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+        var t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    return H.map(function (x) { return ('00000000' + x.toString(16)).slice(-8); }).join('');
+  }
+  function sha256(text) { return sha256Bytes(utf8Bytes(String(text))); }
+  function sha256Text(text) { return sha256(text); }
+
+  function utf8Bytes(str) {
+    var out = [];
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c < 128) out.push(c);
+      else if (c < 2048) out.push(192 | (c >> 6), 128 | (c & 63));
+      else out.push(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63));
+    }
+    return out;
+  }
+
+  function b64encode(str) {
+    var bytes = utf8Bytes(String(str));
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    try {
+      if (typeof btoa === 'function') return btoa(bin);
+      if (typeof Buffer !== 'undefined') return Buffer.from(bin, 'binary').toString('base64');
+    } catch (e) {}
+    return '';
+  }
+  function b64decode(str) {
+    try {
+      var bin = (typeof atob === 'function') ? atob(String(str)) : Buffer.from(String(str), 'base64').toString('binary');
+      var bytes = [];
+      for (var i = 0; i < bin.length; i++) bytes.push(bin.charCodeAt(i));
+      var out = '';
+      for (i = 0; i < bytes.length; i++) {
+        var b = bytes[i];
+        if (b < 128) out += String.fromCharCode(b);
+        else if (b < 224) { out += String.fromCharCode(((b & 31) << 6) | (bytes[++i] & 63)); }
+        else { out += String.fromCharCode(((b & 15) << 12) | ((bytes[++i] & 63) << 6) | (bytes[++i] & 63)); }
+      }
+      return out;
+    } catch (e) { return ''; }
+  }
+
+  function isPrime(n) {
+    n = Math.floor(n);
+    if (n < 2) return false;
+    for (var i = 2; i * i <= n; i++) if (n % i === 0) return false;
+    return true;
+  }
+
+  function mathExpr(text) {
+    var t = toEnDigits(text).replace(/[Ã—xX]/g, '*').replace(/Ã·/g, '/');
+    var m = t.match(/[-+]?\d+(\.\d+)?(\s*[-+*/%]\s*[-+]?\d+(\.\d+)?)+/);
+    if (!m) return null;
+    var expr = m[0].replace(/\s+/g, '');
+    if (!/^[-+*/%().\d]+$/.test(expr)) return null;
+    try {
+      var v = Function('"use strict";return (' + expr + ')')();
+      if (typeof v === 'number' && isFinite(v)) return { expr: expr, val: v };
+    } catch (e) {}
+    return null;
+  }
+
+  // ---------- free tools ----------
+  function run(name, text, lang, feature) {
+    var ns = nums(text);
+    var arg = argText(text, feature);
+    function R(out, explain) { return { out: out, explain: explain, tool: name }; }
+
+    switch (name) {
+      case 'time': {
+        var d = new Date();
+        var hh = ('0' + d.getHours()).slice(-2), mm = ('0' + d.getMinutes()).slice(-2);
+        return R(hh + ':' + mm, L(lang, 'à¤†à¤¤à¥à¤¤à¤¾ ' + hh + ':' + mm + ' à¤µà¤¾à¤œà¤²à¥‡ à¤†à¤¹à¥‡à¤¤', 'à¤…à¤­à¥€ ' + hh + ':' + mm + ' à¤¬à¤œà¥‡ à¤¹à¥ˆà¤‚', 'The time is ' + hh + ':' + mm));
+      }
+      case 'day': {
+        var days = {
+          mr: ['à¤°à¤µà¤¿à¤µà¤¾à¤°', 'à¤¸à¥‹à¤®à¤µà¤¾à¤°', 'à¤®à¤‚à¤—à¤³à¤µà¤¾à¤°', 'à¤¬à¥à¤§à¤µà¤¾à¤°', 'à¤—à¥à¤°à¥à¤µà¤¾à¤°', 'à¤¶à¥à¤•à¥à¤°à¤µà¤¾à¤°', 'à¤¶à¤¨à¤¿à¤µà¤¾à¤°'],
+          hi: ['à¤°à¤µà¤¿à¤µà¤¾à¤°', 'à¤¸à¥‹à¤®à¤µà¤¾à¤°', 'à¤®à¤‚à¤—à¤²à¤µà¤¾à¤°', 'à¤¬à¥à¤§à¤µà¤¾à¤°', 'à¤—à¥à¤°à¥à¤µà¤¾à¤°', 'à¤¶à¥à¤•à¥à¤°à¤µà¤¾à¤°', 'à¤¶à¤¨à¤¿à¤µà¤¾à¤°'],
+          en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+        };
+        var w = days[lang === 'hi' ? 'hi' : (lang === 'en' ? 'en' : 'mr')][new Date().getDay()];
+        return R(w, L(lang, 'à¤†à¤œ ' + w + ' à¤†à¤¹à¥‡', 'à¤†à¤œ ' + w + ' à¤¹à¥ˆ', 'Today is ' + w));
+      }
+      case 'calc': {
+        var m = mathExpr(text);
+        if (!m) return R(L(lang, '2+2 à¤•à¤¿à¤‚à¤µà¤¾ 12*3 à¤…à¤¸à¤‚ à¤—à¤£à¤¿à¤¤ à¤²à¤¿à¤¹à¥€', '2+2 à¤¯à¤¾ 12*3 à¤à¤¸à¤¾ à¤¸à¤µà¤¾à¤² à¤²à¤¿à¤–à¥‹', 'Write a sum like 2+2 or 12*3'), L(lang, 'à¤—à¤£à¤¿à¤¤ à¤¸à¤®à¤œà¤²à¤‚ â€” à¤‰à¤¦à¤¾à¤¹à¤°à¤£ à¤²à¤¿à¤¹à¥‚à¤¨ à¤¬à¤˜', 'à¤—à¤£à¤¿à¤¤ à¤¸à¤®à¤à¤¾ â€” à¤‰à¤¦à¤¾à¤¹à¤°à¤£ à¤²à¤¿à¤–à¤•à¤° à¤¦à¥‡à¤–à¥‹', 'Got it â€” try a sum like 2+2'));
+        return R(m.expr + ' = ' + fmt(m.val), L(lang, 'à¤•à¥…à¤²à¥à¤•à¥à¤¯à¥à¤²à¥‡à¤Ÿà¤°: ' + m.expr + ' = ' + fmt(m.val), 'à¤•à¥ˆà¤²à¤•à¥à¤²à¥‡à¤Ÿà¤°: ' + m.expr + ' = ' + fmt(m.val), 'Calculator: ' + m.expr + ' = ' + fmt(m.val)));
+      }
+      case 'sum': {
+        if (ns.length < 2) { var me = mathExpr(text); if (me) return R(me.expr + ' = ' + fmt(me.val), L(lang, 'à¤¬à¥‡à¤°à¥€à¤œ€ô€œ€¬™µÐ¡µ”¹Ù…°¤°€Ÿ‚’s‚–/‚’‡à¤¼€ô€œ€¬™µÐ¡µ”¹Ù…°¤°€MÕ´€ô€œ€¬™µÐ¡µ”¹Ù…°¤¤¤ìô(€€€€€€€Ù…ÈÌ€ô¹Ì¹É•‘Õ”¡™Õ¹Ñ¥½¸€¡„°ˆ¤ìÉ•ÑÕÉ¸„€¬ˆìô°€À¤ì(€€€€€€€É•ÑÕÉ¸H¡¹Ì¹©½¥¸ œ€¬€œ¤€¬€œ€ô€œ€¬™µÐ¡Ì¤°0¡±…¹œ°€Ÿ‚’³‚–‚’Ã‚–‚’rr²f×B‡2’²r
 Hn
 K.
 XrÂ~
 IÎ
 X¾
-J
-KÂr²f×B‡2’²r
+I
+Kþ
+Xr²f×B‡2’²r
 Hn
 Jþ
 KârÂuF†R7VÒ—2r²f×B‡2’’“°¢Ð¢66Rv×VÇF—Ç’s¢°¢–b†ç2æÆVæwF‚ãÒ"’°¢f"Òç5³Ò¢ç5³Ó°¢&WGW&â"†ç5³Ò²r9rr²ç5³Ò²rÒr²f×B‡’ÂÂ†ÆærÂ~
 I~
 X
 J>
-Kî
+Kâ
 I^
 Kî
-Kr²f×B‡’²r
+K
+Kâr²f×B‡’²r
 Hn
 K.
 KârÂ~
 I~
 X
 J>
+Kâ
+I^
+Kî
+K
 Kâr²f×B‡’²r
 Hn
 Jþ
@@ -2932,7 +2807,7 @@ Jþ
 Kâ
 KŽ
 Kþ
-K‚
+KŽ
 XÞ
 Iþ
 Jî
