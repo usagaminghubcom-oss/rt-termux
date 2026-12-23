@@ -99,10 +99,10 @@ check(screenText().includes('रोहन ठाकरे कडून माह
 check(!screenText().includes('छोटी-मोठी'), 'old warning words gone');
 
 // termux-style welcome
-check(screenText().includes('Welcome to RT Terminal'), 'welcome line');
+check(screenText().includes('Welcome to Nova Hacking'), 'welcome line');
 check(screenText().includes("Type 'help' for help."), 'help line');
 check(screenText().includes('मराठी चालेल') && screenText().includes('हिंदी चलेगी') && screenText().includes('English will work'), 'hero lines');
-check(ids.prompt.textContent === 'rohan@rt-terminal:~$', 'prompt like rohan@rt-terminal:~$');
+check(ids.prompt.textContent === 'nova@linux:~$', 'prompt like nova@linux:~$');
 
 // shell commands
 submit('फाइल्स दाखव');
@@ -174,5 +174,6 @@ const appSrc = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
 check(!/pally/i.test(idx) && !/pally/i.test(appSrc), 'no Pally name in app');
 check(idx.includes('assets/logo-white.png') && idx.includes('favicon.png'), 'logo + favicon referenced');
 check(idx.includes('Made by Rohan Thakare'), 'footer Made by Rohan Thakare');
+check(idx.includes('Nova Hacking'), 'app name Nova Hacking');
 
 console.log('SMOKE PASSED');
