@@ -1,4 +1,4 @@
-/* RT Terminal — UI wiring (Termux-style shell + Python mode). */
+/* Nova Hacking — UI wiring (Termux-style shell + Python mode). */
 (function () {
   'use strict';
   var RT = window.RT;
@@ -210,9 +210,13 @@
     return p;
   }
 
+  function promptText() {
+    if (state.mode === 'python') return pyBuffer !== null ? '...' : '>>>';
+    return 'nova@linux:' + shortCwd() + '$';
+  }
+
   function updatePrompt() {
-    if (state.mode === 'python') promptEl.textContent = pyBuffer !== null ? '...' : '>>>';
-    else promptEl.textContent = shell.prompt();
+    promptEl.textContent = promptText();
   }
 
   function hasClass(el, c) {
@@ -235,6 +239,7 @@
 
   function appendOutput(text) {
     var t = String(text);
+    t = t.replace(/RT Terminal/g, 'Nova Hacking');
     if (t.charAt(t.length - 1) === '\n') t = t.slice(0, -1);
     var d = document.createElement('div');
     d.className = 'entry out';
@@ -264,7 +269,7 @@
   function renderWelcome() {
     screenEl.innerHTML = '';
     renderWarningIfNeeded();
-    appendLine('welcome-line', 'Welcome to RT Terminal');
+    appendLine('welcome-line', 'Welcome to Nova Hacking');
     appendLine('welcome-line', "Type 'help' for help.");
     var hr = document.createElement('hr');
     hr.className = 'hr';
@@ -447,7 +452,7 @@
     if (r.kind === 'reset') {
       screenEl.innerHTML = '';
       renderWarningIfNeeded();
-      appendLine('welcome-line', 'Welcome to RT Terminal');
+      appendLine('welcome-line', 'Welcome to Nova Hacking');
       appendLine('welcome-line', "Type 'help' for help.");
       var hr = document.createElement('hr');
       hr.className = 'hr';
@@ -546,7 +551,7 @@
   function submit(raw) {
     var line = String(raw == null ? '' : raw).trim();
     if (!line && !(state.mode === 'python' && pyBuffer !== null)) return;
-    var prefix = state.mode === 'python' ? (pyBuffer !== null ? '... ' : '>>> ') : shell.prompt() + ' ';
+    var prefix = promptText() + ' ';
     var pl = document.createElement('div');
     pl.className = 'entry promptline';
     var ps1 = document.createElement('span');
